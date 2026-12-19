@@ -71,6 +71,54 @@
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
     .reveal.is-visible{opacity:1;transform:translateY(0)}
     @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+    /* Restored original VEXO catalogue */
+    .category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .category-card{height:310px}
+    .collection-banner{height:220px;display:block;position:relative;overflow:hidden;margin-top:18px;background:#22231f;color:#fff}
+    .collection-banner>img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.55) brightness(.64);transition:transform .6s}
+    .collection-banner:hover>img{transform:scale(1.035)}
+    .collection-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 75%)}
+    .collection-banner-copy{position:absolute;z-index:1;left:34px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+    .collection-banner-copy small{font-size:9px;letter-spacing:.2em}
+    .collection-banner-copy strong{font:600 clamp(25px,3.5vw,42px) var(--display);letter-spacing:-.06em}
+    .collection-banner-copy em{font-style:normal;font-size:11px;letter-spacing:.08em}
+    .collection-banner-copy b{font-size:9px;text-transform:uppercase;letter-spacing:.15em;margin-left:22px;border-bottom:1px solid rgba(255,255,255,.75);padding-bottom:4px}
+    .featured-product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(35px,6vw,85px);max-width:1080px;margin:0 auto;align-items:center}
+    .featured-product .product-image{aspect-ratio:1/1}
+    .featured-copy{padding:24px 0}
+    .featured-copy h3{font:600 clamp(34px,4vw,52px)/1.02 var(--display);letter-spacing:-.07em;margin:17px 0 16px}
+    .featured-price{display:flex;align-items:center;gap:13px;margin-bottom:19px}
+    .featured-price strong{font-size:19px}
+    .featured-price del{font-size:12px;color:var(--muted)}
+    .featured-price span{font-size:9px;letter-spacing:.1em;text-transform:uppercase;background:var(--acid);padding:7px 9px}
+    .featured-copy>p{font-size:13px;line-height:1.8;color:var(--muted);max-width:380px;margin:0 0 27px}
+    .product-option{display:flex;align-items:center;gap:22px;margin:19px 0}
+    .product-option>span{width:47px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.13em}
+    .size-options,.color-options{display:flex;align-items:center;gap:9px}
+    .size-chip{width:39px;height:37px;border:1px solid var(--line);background:transparent;font-size:10px;font-weight:700}
+    .size-chip.active,.size-chip:hover{background:var(--ink);color:white;border-color:var(--ink)}
+    .color-chip{width:30px;height:30px;border:1px solid transparent;border-radius:50%;background:transparent;display:grid;place-items:center;padding:3px}
+    .color-chip i{display:block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.14)}
+    .color-chip.active{border-color:var(--ink)}
+    .featured-product .quick-add{position:static;display:flex;width:100%;opacity:1;transform:none;margin-top:27px;padding:17px 20px;background:var(--ink);color:#fff;justify-content:space-between}
+    .featured-product .quick-add:hover{background:#42443b}
+    .product-footnote{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-top:14px}
+    @media(max-width:1050px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){
+      .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .category-card:last-child{display:block}
+      .category-card{height:225px}
+      .collection-banner{height:185px}
+      .collection-banner-copy{left:20px}
+      .collection-banner-copy b{display:block;margin:10px 0 0}
+      .featured-product{grid-template-columns:1fr;gap:22px}
+      .featured-product .product-image{aspect-ratio:4/4.4}
+      .featured-copy{padding:5px 0 0}
+      .featured-copy h3{font-size:39px}
+    }
+    @media(max-width:390px){.category-card{height:200px}}
+
     </style>
 </head>
 <body>
@@ -106,27 +154,53 @@
     <div class="ticker" aria-label="Brand values"><div class="ticker-track"><span>Less, but better</span><b>✳</b><span>Made for every day</span><b>✳</b><span>Wear it your way</span><b>✳</b><span>Less, but better</span><b>✳</b><span>Made for every day</span></div></div>
 
     <section class="section" id="collections">
-      <div class="section-head"><div><div class="section-kicker">Find your uniform</div><h2>Made for the everyday.</h2></div><a class="text-link" href="#new">View all categories ↗</a></div>
+      <div class="section-head"><div><div class="section-kicker">Explore the collection</div><h2>Shop by category.</h2></div><a class="text-link" href="#new">Trending now ↗</a></div>
       <div class="category-grid">
-        <a class="category-card reveal" href="#new"><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85" alt="T-shirt collection"><div class="category-meta"><strong>Essentials</strong><span>01 / 04 ↗</span></div></a>
-        <a class="category-card" href="#new"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85" alt="Modern casual clothing"><div class="category-meta"><strong>Everyday wear</strong><span>02 / 04 ↗</span></div></a>
-        <a class="category-card" href="#new"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Minimal wardrobe pieces"><div class="category-meta"><strong>New season</strong><span>03 / 04 ↗</span></div></a>
+        <a class="category-card reveal" href="#new"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" alt="Oversized hoodie"><div class="category-meta"><strong>Hoodies</strong><span>24 styles ↗</span></div></a>
+        <a class="category-card reveal" href="#new"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Classic black T-shirt"><div class="category-meta"><strong>Tees</strong><span>32 styles ↗</span></div></a>
+        <a class="category-card reveal" href="#new"><img src="https://images.unsplash.com/photo-1506629905607-d9a5d4d4f9e2?auto=format&fit=crop&w=900&q=85" alt="Everyday cargo pants"><div class="category-meta"><strong>Pants</strong><span>18 styles ↗</span></div></a>
+        <a class="category-card reveal" href="#new"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85" alt="Black streetwear cap"><div class="category-meta"><strong>Accessories</strong><span>12 styles ↗</span></div></a>
       </div>
+      <a class="collection-banner reveal" href="#new">
+        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=88" alt="">
+        <span class="collection-banner-copy"><small>VEXO / LIMITED DROP</small><strong>Streetwear essentials.</strong><em>Up to 50% off <b>Shop the drop ↗</b></em></span>
+      </a>
     </section>
 
     <section class="section" id="new" style="padding-top:24px">
-      <div class="section-head"><div><div class="section-kicker">The edit / 001</div><h2>Considered essentials.</h2></div><a class="text-link" href="#new">Shop the collection ↗</a></div>
-      <div class="filter-row" role="group" aria-label="Filter products">
-        <button class="filter-chip active" data-filter="all" aria-pressed="true">All pieces</button>
-        <button class="filter-chip" data-filter="tops" aria-pressed="false">Tops</button>
-        <button class="filter-chip" data-filter="layers" aria-pressed="false">Layers</button>
-        <button class="filter-chip" data-filter="bottoms" aria-pressed="false">Bottoms</button>
-      </div><div class="products">
-        <article class="product-card reveal" data-category="tops"><div class="product-image"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=750&q=85" alt="Relaxed cotton tee"><span class="product-badge">New arrival</span><button class="wish-button" aria-label="Save Core cotton tee" aria-pressed="false">♡</button><button class="quick-add" data-product="Core cotton tee" data-price="899">Add to bag +</button></div><div class="product-info"><span>Core cotton tee</span><span>₹899</span></div><div class="product-sub">Off-white / 240 GSM</div></article>
-        <article class="product-card reveal" data-category="layers"><div class="product-image"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=750&q=85" alt="Structured outerwear"><span class="product-badge">VEXO staple</span><button class="wish-button" aria-label="Save Studio overshirt" aria-pressed="false">♡</button><button class="quick-add" data-product="Studio overshirt" data-price="1899">Add to bag +</button></div><div class="product-info"><span>Studio overshirt</span><span>₹1,899</span></div><div class="product-sub">Stone / Relaxed fit</div></article>
-        <article class="product-card reveal" data-category="bottoms"><div class="product-image"><img src="https://images.unsplash.com/photo-1506629905607-d9a5d4d4f9e2?auto=format&fit=crop&w=750&q=85" alt="Everyday trousers"><span class="product-badge">Limited</span><button class="wish-button" aria-label="Save Utility trousers" aria-pressed="false">♡</button><button class="quick-add" data-product="Utility trousers" data-price="1699">Add to bag +</button></div><div class="product-info"><span>Utility trousers</span><span>₹1,699</span></div><div class="product-sub">Charcoal / Straight leg</div></article>
-        <article class="product-card reveal" data-category="tops"><div class="product-image"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=750&q=85" alt="Heavyweight everyday tee"><span class="product-badge">Best seller</span><button class="wish-button" aria-label="Save Heavyweight tee" aria-pressed="false">♡</button><button class="quick-add" data-product="Heavyweight tee" data-price="1099">Add to bag +</button></div><div class="product-info"><span>Heavyweight tee</span><span>₹1,099</span></div><div class="product-sub">Washed black / 260 GSM</div></article>
-      </div>
+      <div class="section-head"><div><div class="section-kicker">Trending now / 001</div><h2>The oversized essential.</h2></div><a class="text-link" href="#collections">Shop categories ↗</a></div>
+      <article class="product-card featured-product reveal" data-category="hoodies">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1100&q=88" alt="Black oversized heavyweight hoodie">
+          <span class="product-badge">Limited drop</span>
+          <button class="wish-button" aria-label="Save Oversized Hoodie" aria-pressed="false">♡</button>
+        </div>
+        <div class="featured-copy">
+          <div class="section-kicker">VEXO / Streetwear essential</div>
+          <h3>Oversized Hoodie</h3>
+          <div class="featured-price"><strong>₹2,499</strong><del>₹3,499</del><span>Save ₹1,000</span></div>
+          <p>Premium heavyweight hoodie. Designed for comfort, built for more.</p>
+          <div class="product-option">
+            <span>Size</span>
+            <div class="size-options" role="group" aria-label="Choose size">
+              <button class="size-chip" type="button" data-size="S" aria-pressed="false">S</button>
+              <button class="size-chip active" type="button" data-size="M" aria-pressed="true">M</button>
+              <button class="size-chip" type="button" data-size="L" aria-pressed="false">L</button>
+              <button class="size-chip" type="button" data-size="XL" aria-pressed="false">XL</button>
+            </div>
+          </div>
+          <div class="product-option">
+            <span>Color</span>
+            <div class="color-options" role="group" aria-label="Choose color">
+              <button class="color-chip active" type="button" data-color="Black" aria-label="Black" aria-pressed="true"><i style="background:#171815"></i></button>
+              <button class="color-chip" type="button" data-color="Charcoal" aria-label="Charcoal" aria-pressed="false"><i style="background:#777873"></i></button>
+              <button class="color-chip" type="button" data-color="Grey" aria-label="Grey" aria-pressed="false"><i style="background:#b8b8b1"></i></button>
+            </div>
+          </div>
+          <button class="quick-add" data-product="Oversized Hoodie" data-price="2499">Add to bag +</button>
+          <small class="product-footnote">VEXO original / Everyday streetwear</small>
+        </div>
+      </article>
     </section>
 
     <section class="manifesto reveal" id="story">
@@ -190,7 +264,7 @@
       items.innerHTML=cart.map((item,index)=>'<div class="cart-row"><div><strong>'+item.name+'</strong><small>VEXO / Ready to wear</small><div class="cart-row-actions"><button class="qty-button" data-cart-action="minus" data-index="'+index+'" aria-label="Decrease quantity">−</button><span>'+item.qty+'</span><button class="qty-button" data-cart-action="plus" data-index="'+index+'" aria-label="Increase quantity">+</button><button class="remove-button" data-cart-action="remove" data-index="'+index+'">Remove</button></div></div><span class="cart-row-price">'+money(item.price*item.qty)+'</span></div>').join("");
     }
     document.querySelectorAll(".quick-add").forEach(button=>button.addEventListener("click",()=>{
-      const name=button.dataset.product,price=Number(button.dataset.price);
+      let name=button.dataset.product;const price=Number(button.dataset.price);if(button.closest(".featured-product")){const size=button.closest(".featured-product").querySelector("[data-size].active")?.dataset.size||"M";const color=button.closest(".featured-product").querySelector("[data-color].active")?.dataset.color||"Black";name+=" / "+color+" / "+size;}
       const existing=cart.find(item=>item.name===name);
       if(existing)existing.qty+=1;else cart.push({name,price,qty:1});
       renderCart();notify(name+" added to your bag.");
@@ -204,6 +278,14 @@
       const value=button.dataset.filter;
       document.querySelectorAll(".product-card").forEach(card=>card.hidden=value!=="all"&&card.dataset.category!==value);
     }));
+
+    document.querySelectorAll("[data-size]").forEach(button=>button.addEventListener("click",()=>{
+      document.querySelectorAll("[data-size]").forEach(chip=>{const active=chip===button;chip.classList.toggle("active",active);chip.setAttribute("aria-pressed",String(active));});
+    }));
+    document.querySelectorAll("[data-color]").forEach(button=>button.addEventListener("click",()=>{
+      document.querySelectorAll("[data-color]").forEach(chip=>{const active=chip===button;chip.classList.toggle("active",active);chip.setAttribute("aria-pressed",String(active));});
+    }));
+
     document.getElementById("bagButton").addEventListener("click",openCart);
     document.getElementById("closeCart").addEventListener("click",closePanels);
     document.getElementById("closeSearch").addEventListener("click",closePanels);
