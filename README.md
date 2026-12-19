@@ -9,16 +9,17 @@ Open `index.html` in a browser. Product and editorial photography currently load
 ## Publish with GitHub Pages
 
 1. Open this repository's **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. The included workflow deploys the site on each push to `main`. You can also run it from **Actions → Deploy VEXO to GitHub Pages → Run workflow**.
-4. Once the workflow finishes, GitHub will show the public website URL in the Pages settings and in the deployment environment.
+2. The included workflow requests Pages enablement and deploys the static site on pushes to `main`.
+3. If GitHub blocks automatic enablement, select **GitHub Actions** under **Build and deployment → Source** once, then rerun the workflow.
+4. Once deployment succeeds, the public website URL is `https://irfaan787.github.io/vexo/`.
 
 ## Current experience
 
 - VEXO wordmark and custom SVG brand mark / favicon
 - Desktop storefront with navigation, hero, collections, featured products, brand story, newsletter and footer
 - Responsive tablet and mobile layouts
-- Interactive add-to-bag counter and lightweight feedback messages
+- Search overlay, product category filters, wishlist toggles and a quantity-aware bag drawer
+- Scroll-reveal motion with reduced-motion support
 
 ## Brand direction
 
